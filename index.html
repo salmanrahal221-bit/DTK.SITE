@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سمك البيت الطازج - المنيو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        img{
+          height: 250px;
+          width: 320px;
+          
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #113d7e 0%, #1e0048 50%, #00538a 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(50, 130, 184, 0.1) 0%, transparent 70%);
+            animation: wave 6s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #0f4c75;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #3282b8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #0f4c75;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: #3282b8;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(50, 130, 184, 0.3);
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .nav-tab:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #3282b8, #bbe1fa);
+            transition: left 0.3s ease;
+        }
+
+        .menu-item:hover::before {
+            left: 0;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #bbe1fa 0%, #3282b8 100%);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+            object-fit: contain;
+        
+        }
+
+        .item-image::after {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .item-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #0f4c75;
+            margin-bottom: 10px;
+        }
+
+        .item-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #3282b8;
+            text-align: left;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-waves {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(187, 225, 250, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .wave:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .wave:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .wave:nth-child(3) {
+            bottom: 20%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                gap: 5px;
+            }
+            
+            .nav-tab {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>🐟 سمك البيت الطازج 🐟</h1>
+            <p>أجود أنواع الأسماك الطازجة والمأكولات البحرية</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('fish')">🐟 الأسماك</button>
+            <button class="nav-tab" onclick="showTab('dishes')">🍽️ الأطباق</button>
+            <button class="nav-tab" onclick="showTab('shellfish')">🦐 القشريات</button>
+            <button class="nav-tab" onclick="showTab('drinks')">🥤 المشروبات</button>
+        </nav>
+
+        <!-- قسم الأسماك -->
+        <div id="fish" class="tab-content active">
+            <h2 class="section-title">الأسماك الطازجة</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/1000095854.jpg" alt=""> </div>
+                    <div class="item-name">سمك الهامور</div>
+                    <div class="item-description">سمك هامور طازج من الخليج، مشوي أو مقلي حسب الطلب</div>
+                    <div class="item-price">٨٥ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/40lLhvVaWEaSckJ3AKKBsxuyLe8U5AVswDXq10ma.png" alt="">
+                    </div>
+                    <div class="item-name">سمك السلمون</div>
+                    <div class="item-description">سلمون نرويجي مستورد، غني بالأوميجا 3</div>
+                    <div class="item-price">١٢٠ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/1000095749-768x768.png" alt="">
+                    </div>
+                    <div class="item-name">سمك الزبيدي</div>
+                    <div class="item-description">زبيدي طازج من المياه المحلية، لذيذ ومشوي بالفحم</div>
+                    <div class="item-price">٧٥ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/40lLhvVaWEaSckJ3AKKBsxuyLe8U5AVswDXq10ma.png" alt="">
+                    </div>
+                    <div class="item-name">سمك الشعري</div>
+                    <div class="item-description">شعري أحمر طازج، مثالي للشوي والقلي</div>
+                    <div class="item-price">٦٥ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/vjjPPViMLvkqowFFW7tHxkqZ0G4GA9AkUZahDi90.png" alt="">
+                    </div>
+                    <div class="item-name">سمك الكنعد</div>
+                    <div class="item-description">كنعد طازج من الخليج، طعم رائع ولحم طري</div>
+                    <div class="item-price">٩٠ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/04/1000095980-1.png" alt="">
+                    </div>
+                    <div class="item-name">سمك البوري</div>
+                    <div class="item-description">بوري محلي طازج، غني بالفوائد الغذائية</div>
+                    <div class="item-price">٤٥ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/1000095851.jpg" alt="">
+                    </div>
+                    <div class="item-name">سمك الناجل</div>
+                    <div class="item-description">ناجل أحمر طازج من أعماق البحر</div>
+                    <div class="item-price">١١٠ ريال/كيلو</div>
+                </div>
+              
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/S2wHEQx207uYdTKXvxOaxVloePQ66QiIq50JmRUm.png" alt="">
+                    </div>
+                    <div class="item-name">سمك عندق</div>
+                    <div class="item-description">عندق طازج عالي الجودة</div>
+                    <div class="item-price">٧٥ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/1000095870.png" alt="">
+                    </div>
+                    <div class="item-name">سمك سبريم</div>
+                    <div class="item-description">سبريم طازج مميز الطعم</div>
+                    <div class="item-price">٨٥ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/04/1000095685.png" alt="">
+                    </div>
+                    <div class="item-name">سمك بلطي</div>
+                    <div class="item-description">بلطي طازج، طعم مميز ولحم طري</div>
+                    <div class="item-price">٣٠ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/04/1000095712.jpg" alt="">
+                    </div>
+                    <div class="item-name">سمك صافي</div>
+                    <div class="item-description">صافي طازج من أجود الأنواع</div>
+                    <div class="item-price">٤٠ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/1000095843-768x768.jpg" alt="">
+                    </div>
+                    <div class="item-name">قاروص</div>
+                    <div class="item-description">قاروص طازج من أجود الأنواع</div>
+                    <div class="item-price">٧٠ ريال/كيلو</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الأطباق -->
+        <div id="dishes" class="tab-content">
+            <h2 class="section-title">الأطباق المميزة</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-19603357?width=1440&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">طبق التوفير</div>
+                    <div class="item-description">طبق اقتصادي مناسب للميزانية المحدودة</div>
+                    <div class="item-price">٢٥ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://fisheraton.com/wp-content/uploads/2025/03/Tnk2RNiLzURXk2WeKyTNm7Xinw8S92vXmi7W6og9.png" alt="">
+                    </div>
+                    <div class="item-name">طبق بحري كلاسيكي</div>
+                    <div class="item-description">طبق تقليدي من المأكولات البحرية</div>
+                    <div class="item-price">٤٥ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-19603359?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">طبق بحري مشكل ديلوكس</div>
+                    <div class="item-description">تشكيلة مميزة من المأكولات البحرية الفاخرة</div>
+                    <div class="item-price">٨٥ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-19603360?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">طبق بحري مشكل فاخر</div>
+                    <div class="item-description">أفخر تشكيلة من المأكولات البحرية الممتازة</div>
+                    <div class="item-price">١٢٠ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-21151165?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">أرز أبيض</div>
+                    <div class="item-description">أرز بسمتي أبيض مطبوخ بالطريقة التقليدية</div>
+                    <div class="item-price">١٥ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-19603362?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">أرز صيادية</div>
+                    <div class="item-description">أرز صيادية بالسمك والتوابل الخاصة</div>
+                    <div class="item-price">٣٥ ريال</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم القشريات -->
+        <div id="shellfish" class="tab-content">
+            <h2 class="section-title">القشريات الطازجة</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-19603340?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">جمبري جامبو</div>
+                    <div class="item-description">جمبري كبير الحجم طازج، مشوي بالزبدة والثوم</div>
+                    <div class="item-price">١٣٥ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-19740369?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">سلطعون طازج</div>
+                    <div class="item-description">سلطعون محلي طازج، مسلوق أو مشوي</div>
+                    <div class="item-price">٩٥ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menuitem/image/e14eee49864d3dfe2472db0a58d1aef4?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">لوبستر طازج</div>
+                    <div class="item-description">كركند طازج مستورد، مشوي بالزبدة والبقدونس</div>
+                    <div class="item-price">٢٨٠ ريال/كيلو</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menuitem/image/6c794b91b04fd4dae162d64ba954f205?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">حبار طازج</div>
+                    <div class="item-description">محار طازج من المياه الباردة، يقدم نيء أو مشوي</div>
+                    <div class="item-price">١٥ ريال/حبة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم المشروبات -->
+        <div id="drinks" class="tab-content">
+            <h2 class="section-title">المشروبات المنعشة</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/product/image/1116223?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">عصير برتقال</div>
+                    <div class="item-description">عصير برتقال طازج ومنعش</div>
+                    <div class="item-price">١٢ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image"><img src="https://images.deliveryhero.io/image/hungerstation/menuitem/image/f300e2b1aeb78b8db50707ca11420464?width=256&quality=75&webp=true" alt=""></div>
+                    <div class="item-name">عصير عنب</div>
+                    <div class="item-description">عصير عنب طبيعي بدون إضافات</div>
+                    <div class="item-price">١٣ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menuitem/image/19603372?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">سفن اب</div>
+                    <div class="item-description">مشروب غازي منعش بطعم الليمون</div>
+                    <div class="item-price">٧ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-5738809?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">يبسي</div>
+                    <div class="item-description">مشروب غازي كلاسيكي</div>
+                    <div class="item-price">٧ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="data:image/jpeg;base64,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" alt="">
+                    </div>
+                    <div class="item-name">ببسي دايت</div>
+                    <div class="item-description">ببسي خالي السكر</div>
+                    <div class="item-price">٧ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="data:image/jpeg;base64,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" alt="">
+                    </div>
+                    <div class="item-name">كينزا كولا</div>
+                    <div class="item-description">مشروب كولا منعش</div>
+                    <div class="item-price">٦ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFXY83pZAFXbUkl2LsyqPLge3-xjrpYRLNuA&s" alt="">
+                    </div>
+                    <div class="item-name">كينزا كولا دايت</div>
+                    <div class="item-description">كينزا كولا خالي السكر</div>
+                    <div class="item-price">٦ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="data:image/jpeg;base64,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" alt="">
+                    </div>
+                    <div class="item-name">كينزا ليمون</div>
+                    <div class="item-description">مشروب غازي بطعم الليمون</div>
+                    <div class="item-price">٦ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="data:image/jpeg;base64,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" alt="">
+                    </div>
+                    <div class="item-name">كينزا دايت ليمون</div>
+                    <div class="item-description">كينزا ليمون خالي السكر</div>
+                    <div class="item-price">٦ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-10333076?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">ديو</div>
+                    <div class="item-description">مشروب منعش بطعم الجريب فروت</div>
+                    <div class="item-price">٧ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menuitem/image/19603370?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">ميريندا</div>
+                    <div class="item-description">مشروب غازي بطعم البرتقال</div>
+                    <div class="item-price">٧ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="data:image/jpeg;base64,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" alt="">
+                    </div>
+                    <div class="item-name">ميريندا برتقال</div>
+                    <div class="item-description">ميريندا كلاسيك بطعم البرتقال</div>
+                    <div class="item-price">٧ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menuitem/image/62723cef1059ea3c5b7c71d9456a38a0?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">موهيتو توت أسود</div>
+                    <div class="item-description">موهيتو منعش بطعم التوت الأسود</div>
+                    <div class="item-price">١٨ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menuitem/image/b5c7e76fe210a2e79858a7c27bc23b9f?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">موهيتو بلو لاجون</div>
+                    <div class="item-description">موهيتو بطعم استوائي منعش</div>
+                    <div class="item-price">١٨ ريال</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="item-image">
+                      <img src="https://images.deliveryhero.io/image/hungerstation/menus/menuitem/hsimg-1046633?width=256&quality=75&webp=true" alt="">
+                    </div>
+                    <div class="item-name">مياه</div>
+                    <div class="item-description">مياه معدنية باردة</div>
+                    <div class="item-price">٥ ريال</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // إخفاء جميع المحتويات
+            const allTabs = document.querySelectorAll('.tab-content');
+            allTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إزالة التأثير النشط من جميع الأزرار
+            const allButtons = document.querySelectorAll('.nav-tab');
+            allButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // إظهار المحتوى المحدد
+            document.getElementById(tabName).classList.add('active');
+            
+            // تفعيل الزر المحدد
+            event.target.classList.add('active');
+        }
+
+        // إضافة تأثيرات تفاعلية للعناصر
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
